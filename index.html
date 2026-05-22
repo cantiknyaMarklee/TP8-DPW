@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>EduCourse — Dashboard</title>
+        <!-- Bootstrap 5 -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+        <!-- Bootstrap Icons -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+        <!-- Google Fonts -->
+        <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+        
+        <style>
+            /* ===== CUSTOM CSS — WARNA & KOMPONEN ===== */
+            :root {
+            --primary: #4F46E5;       /* ungu utama */
+            --primary-light: #EEF2FF; /* ungu muda background */
+            --accent: #F59E0B;        /* kuning aksen */
+            --success: #10B981;
+            --danger: #EF4444;
+            --dark: #1E1B4B;
+            --text-muted: #6B7280;
+            }
+            
+            * { font-family: 'Nunito', sans-serif; }
+            
+            body {
+            background-color: #F5F7FF; /* background custom ungu sangat muda */
+            min-height: 100vh;
+            }
+            
+            /* ===== NAVBAR CUSTOM ===== */
+            .navbar-custom {
+            background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%);
+            box-shadow: 0 4px 20px rgba(79, 70, 229, 0.3);
+            padding: 12px 0;
+            }
+            .navbar-brand-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: white !important;
+            letter-spacing: -0.5px;
+            }
+            .navbar-brand-text span { color: var(--accent); }
+            .nav-link-custom {
+            color: rgba(255,255,255,0.8) !important;
+            font-weight: 600;
+            padding: 6px 14px !important;
+            border-radius: 8px;
+            transition: all 0.2s;
+            }
+            .nav-link-custom:hover, .nav-link-custom.active {
+            color: white !important;
+            background: rgba(255,255,255,0.15);
+            }
+            .nav-link-custom i { margin-right: 6px; }
+            
+            /* ===== CARD STATISTIK CUSTOM ===== */
+            .stat-card {
+            border: none;
+            border-radius: 16px;
+            padding: 24px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+            }
+            .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+            }
+            .stat-card .stat-icon {
+            width: 52px; height: 52px;
+            border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem;
+            }
+            .stat-card .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            line-height: 1.1;
+            }
+            .stat-card .stat-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            }
+            
+            /* CARD 1 - ungu */
+            .stat-purple { 
+                background: var(--primary-light); 
+            }
+            .stat-purple .stat-icon { 
+                background: var(--primary); 
+                color: white; 
+            }
+            .stat-purple .stat-number { 
+                color: var(--primary); 
+            }
+            
+            /* CARD 2 - kuning */
+            .stat-yellow { 
+                background: #FFFBEB; 
+            }
+            .stat-yellow .stat-icon { 
+                background: var(--accent); 
+                color: white; 
+            }
+            .stat-yellow .stat-number { 
+                color: var(--accent); 
+            }
+            
+            /* CARD 3 - hijau */
+            .stat-green { 
+                background: #ECFDF5; 
+            }
+            .stat-green .stat-icon { 
+                background: var(--success); 
+                color: white; 
+            }
+            .stat-green .stat-number { 
+                color: var(--success); 
+            }
+            
+            /* CARD 4 - merah */
+            .stat-red { 
+                background: #FFF1F2; 
+            }
+            .stat-red .stat-icon { 
+                background: var(--danger); 
+                color: white; 
+            }
+            .stat-red .stat-number { 
+                color: var(--danger); 
+            }
+            
+            /* ===== CARD KONTEN CUSTOM ===== */
+            .content-card {
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            }
+            .content-card .card-header-custom {
+            background: white;
+            border-bottom: 2px solid #F3F4F6;
+            border-radius: 16px 16px 0 0;
+            padding: 18px 24px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: var(--dark);
+            }
+            
+            /* ===== BUTTON CUSTOM ===== */
+            .btn-primary-custom {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 8px 20px;
+            font-weight: 700;
+            transition: all 0.2s;
+            }
+            .btn-primary-custom:hover {
+            background: var(--dark);
+            color: white;
+            transform: translateY(-1px);
+            }
+            .btn-outline-custom {
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            border-radius: 10px;
+            padding: 8px 20px;
+            font-weight: 700;
+            background: transparent;
+            transition: all 0.2s;
+            }
+            .btn-outline-custom:hover {
+            background: var(--primary);
+            color: white;
+            }
+            
+            /* ===== BADGE STATUS ===== */
+            .badge-aktif { background: #D1FAE5; color: #065F46; }
+            .badge-draft { background: #F3F4F6; color: #374151; }
+            .badge-selesai { background: #EEF2FF; color: #3730A3; }
+            
+            /* ===== WELCOME BANNER ===== */
+            .welcome-banner {
+            background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%);
+            border-radius: 20px;
+            color: white;
+            padding: 32px;
+            position: relative;
+            overflow: hidden;
+            }
+            .welcome-banner::after {
+            content: '';
+            position: absolute;
+            right: -40px; top: -40px;
+            width: 200px; height: 200px;
+            background: rgba(255,255,255,0.07);
+            border-radius: 50%;
+            }
+            .welcome-banner::before {
+            content: '';
+            position: absolute;
+            right: 40px; bottom: -60px;
+            width: 150px; height: 150px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+            }
+            
+            /* ===== FOOTER CUSTOM ===== */
+            footer {
+            background: var(--dark);
+            color: rgba(255,255,255,0.7);
+            padding: 20px 0;
+            font-size: 0.9rem;
+            }
+            footer a { color: var(--accent); text-decoration: none; }
+            
+            /* ===== RESPONSIVE MOBILE ===== */
+            @media (max-width: 768px) {
+            .welcome-banner { padding: 20px; }
+            .stat-card { padding: 16px; }
+            .stat-card .stat-number { font-size: 1.6rem; }
+            .navbar-brand-text { font-size: 1.2rem; }
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Bagian utama website -->
+        
+        <!-- ===== NAVBAR ===== -->
+        <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+            <div class="container">
+                <a class="navbar-brand navbar-brand-text" href="index.html">
+                <i class="bi bi-mortarboard-fill me-2"></i>Edu<span>Course</span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span style="color:white; font-size:1.4rem;"><i class="bi bi-list"></i></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav ms-auto gap-1">
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom active" href="index.html">
+                        <i class="bi bi-speedometer2"></i>Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link nav-link-custom" href="kursus.html">
+                    <i class="bi bi-collection"></i>Kursus
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link nav-link-custom" href="peserta.html">
+                <i class="bi bi-people"></i>Peserta
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="about.html">
+            <i class="bi bi-info-circle"></i>Tentang
+        </a>
+    </li>
+</ul>
+</div>
+</div>
+</nav>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main class="container py-4">
+    
+    <!-- Welcome Banner -->
+    <div class="welcome-banner mb-4">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h2 class="fw-800 mb-1" style="font-weight:800; font-size:1.8rem;">
+                    Selamat Datang, Admin! 👋
+                </h2>
+                <p class="mb-3" style="opacity:0.85; font-size:0.95rem;">
+                    Kelola kursus, peserta, dan jadwal kelas kamu dari satu tempat — cepat, mudah, dan terpusat.
+                </p>
+                <a href="kursus.html" class="btn btn-warning fw-700 me-2">
+                <i class="bi bi-plus-circle me-1"></i>Tambah Kursus
+            </a>
+            <a href="peserta.html" class="btn btn-light fw-700" style="color:var(--dark);">
+            <i class="bi bi-person-plus me-1"></i>Daftar Peserta
+        </a>
+    </div>
+    <div class="col-md-4 text-end d-none d-md-block">
+        <i class="bi bi-mortarboard" style="font-size:6rem; opacity:0.2;"></i>
+    </div>
+</div>
+</div>
+
+<!-- GRID STATISTIK — 4 Card -->
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+        <div class="stat-card stat-purple">
+            <div class="stat-icon mb-3"><i class="bi bi-collection-fill"></i></div>
+            <div class="stat-number" id="totalKursus">0</div>
+            <div class="stat-label" style="color:var(--primary);">Total Kursus</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="stat-card stat-yellow">
+            <div class="stat-icon mb-3"><i class="bi bi-people-fill"></i></div>
+            <div class="stat-number" id="totalPeserta">0</div>
+            <div class="stat-label" style="color:var(--accent);">Total Peserta</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="stat-card stat-green">
+            <div class="stat-icon mb-3"><i class="bi bi-check-circle-fill"></i></div>
+            <div class="stat-number" id="kursusAktif">0</div>
+            <div class="stat-label" style="color:var(--success);">Kursus Aktif</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="stat-card stat-red">
+            <div class="stat-icon mb-3"><i class="bi bi-flag-fill"></i></div>
+            <div class="stat-number" id="kursusSelesai">0</div>
+            <div class="stat-label" style="color:var(--danger);">Kursus Selesai</div>
+        </div>
+    </div>
+</div>
+
+<!-- ROW KONTEN BAWAH — Kursus Terbaru + Quick Nav -->
+<div class="row g-4">
+    
+    <!-- Tabel Kursus Terbaru -->
+    <div class="col-lg-8">
+        <div class="content-card card">
+            <div class="card-header-custom d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-clock-history me-2" style="color:var(--primary);"></i>Kursus Terbaru</span>
+                <a href="kursus.html" class="btn-primary-custom btn btn-sm">Lihat Semua</a>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0" id="tabelDashboard">
+                        <thead style="background:#F9FAFB; font-size:0.82rem; text-transform:uppercase; letter-spacing:0.5px;">
+                            <tr>
+                                <th class="ps-4 py-3">Nama Kursus</th>
+                                <th>Kategori</th>
+                                <th>Instruktur</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bodyDashboard">
+                            <!-- Data dari localStorage -->
+                        </tbody>
+                    </table>
+                </div>
+                <!-- Tampil kalau kosong -->
+                <div id="emptyDashboard" class="text-center py-5" style="display:none;">
+                    <i class="bi bi-inbox" style="font-size:3rem; color:#D1D5DB;"></i>
+                    <p class="text-muted mt-2">Belum ada data kursus.<br>
+                    <a href="kursus.html" style="color:var(--primary); font-weight:600;">+ Tambah kursus pertama</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Quick Navigation -->
+    <div class="col-lg-4">
+        <div class="content-card card h-100">
+            <div class="card-header-custom">
+                <i class="bi bi-lightning-fill me-2" style="color:var(--accent);"></i>Navigasi Cepat
+            </div>
+            <div class="card-body d-flex flex-column gap-3 p-4">
+                <a href="kursus.html" class="btn btn-primary-custom text-start d-flex align-items-center gap-2">
+                <i class="bi bi-plus-square-fill fs-5"></i>
+                <span>Tambah Kursus Baru</span>
+            </a>
+            <a href="peserta.html" class="btn btn-primary-custom text-start d-flex align-items-center gap-2">
+            <i class="bi bi-person-plus-fill fs-5"></i>
+            <span>Daftarkan Peserta</span>
+        </a>
+        <a href="peserta.html#tabelPeserta" class="btn btn-outline-custom text-start d-flex align-items-center gap-2">
+        <i class="bi bi-table fs-5"></i>
+        <span>Lihat Data Peserta</span>
+    </a>
+    <a href="about.html" class="btn btn-outline-custom text-start d-flex align-items-center gap-2">
+    <i class="bi bi-info-circle fs-5"></i>
+    <span>Tentang Aplikasi</span>
+</a>
+
+<!-- Info Box -->
+<div class="mt-auto p-3 rounded-3" style="background:var(--primary-light); border-left:4px solid var(--primary);">
+    <div class="fw-700 mb-1" style="color:var(--primary); font-size:0.85rem;">
+        <i class="bi bi-lightbulb-fill me-1"></i>Tips
+    </div>
+    <p class="mb-0" style="font-size:0.82rem; color:var(--dark);">
+        Data tersimpan di <strong>localStorage</strong> browser kamu. Tidak perlu internet atau server!
+    </p>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</main>
+
+<!-- ===== FOOTER CUSTOM ===== -->
+<footer class="mt-5">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center">
+        <div>
+            <strong style="color:white;"><i class="bi bi-mortarboard-fill me-1"></i>EduCourse</strong>
+            &nbsp;— Sistem Pengelolaan Kursus Online
+        </div>
+        <div>
+            &copy; 2026 &nbsp;|&nbsp;
+            <a href="#">Alifah Sayyidaturrhohma</a> &nbsp;|&nbsp; 240411100145 &nbsp;|&nbsp; Teknik Informatika UTM
+        </div>
+    </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<script>
+    // ===== FUNGSI UTAMA DASHBOARD =====
+    
+    // Ambil data dari localStorage (array, default kosong)
+    function getKursus() {
+    return JSON.parse(localStorage.getItem('kursus')) || [];
+    }
+    function getPeserta() {
+    return JSON.parse(localStorage.getItem('peserta')) || [];
+    }
+    
+    // Isi statistik card
+    function updateStat() {
+    let kursus = getKursus();
+    let peserta = getPeserta();
+    
+    $('#totalKursus').text(kursus.length);
+    $('#totalPeserta').text(peserta.length);
+    $('#kursusAktif').text(kursus.filter(k => k.status === 'Aktif').length);
+    $('#kursusSelesai').text(kursus.filter(k => k.status === 'Selesai').length);
+    }
+    
+    // Render tabel kursus terbaru (max 5)
+    function renderDashboardTable() {
+    let kursus = getKursus();
+    let tbody = $('#bodyDashboard');
+    tbody.empty();
+    
+    if (kursus.length === 0) {
+    $('#tabelDashboard').hide();
+    $('#emptyDashboard').show();
+    return;
+    }
+    $('#tabelDashboard').show();
+    $('#emptyDashboard').hide();
+    
+    // Tampilkan 5 terbaru
+    let recent = kursus.slice(-5).reverse();
+    recent.forEach(k => {
+    let badgeClass = k.status === 'Aktif' ? 'badge-aktif' : k.status === 'Selesai' ? 'badge-selesai' : 'badge-draft';
+    tbody.append(`
+    <tr>
+        <td class="ps-4 py-3 fw-600">${k.nama}</td>
+        <td>${k.kategori}</td>
+        <td>${k.instruktur}</td>
+        <td><span class="badge rounded-pill ${badgeClass} px-3 py-2">${k.status}</span></td>
+    </tr>
+    `);
+    });
+    }
+    
+    // Jalankan saat halaman dimuat
+    $(document).ready(function() {
+    updateStat();
+    renderDashboardTable();
+    });
+</script>
+</body>
+</html>

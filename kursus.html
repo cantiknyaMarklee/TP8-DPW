@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>EduCourse — Manajemen Kursus</title>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+        <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+        <style>
+            :root {
+            --primary: #4F46E5;
+            --primary-light: #EEF2FF;
+            --accent: #F59E0B;
+            --success: #10B981;
+            --danger: #EF4444;
+            --dark: #1E1B4B;
+            }
+            * { font-family: 'Nunito', sans-serif; }
+            body { background-color: #F5F7FF; }
+            
+            .navbar-custom {
+            background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%);
+            box-shadow: 0 4px 20px rgba(79,70,229,0.3);
+            padding: 12px 0;
+            }
+            .navbar-brand-text { 
+                font-size:1.5rem; 
+                font-weight:800; 
+                color:white !important; 
+            }
+            .navbar-brand-text span { 
+                color:var(--accent); 
+            }
+            .nav-link-custom { 
+                color:rgba(255,255,255,0.8)!important; 
+                font-weight:600; 
+                padding:6px 14px!important; 
+                border-radius:8px; 
+                transition:all 0.2s; 
+            }
+            .nav-link-custom:hover, .nav-link-custom.active { 
+                color:white!important; 
+                background:rgba(255,255,255,0.15); 
+            }
+            .nav-link-custom i { 
+                margin-right:6px; 
+            }
+            
+            /* Form Card */
+            .form-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            border: none;
+            }
+            .form-card .card-header-custom {
+            background: var(--primary);
+            color: white;
+            border-radius: 16px 16px 0 0;
+            padding: 18px 24px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            }
+            
+            /* Custom input style */
+            .form-control, .form-select {
+            border-radius: 10px;
+            border: 2px solid #E5E7EB;
+            padding: 10px 14px;
+            font-size: 0.9rem;
+            transition: border-color 0.2s;
+            }
+            .form-control:focus, .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79,70,229,0.1);
+            }
+            .form-label { 
+                font-weight: 700; 
+                font-size: 0.88rem; 
+                color: var(--dark); 
+            }
+            
+            /* Error message jQuery style */
+            .error-msg { 
+                color: var(--danger); 
+                font-size: 0.8rem; 
+                font-weight: 600; 
+                display: none; 
+                margin-top:4px; 
+            }
+            .input-invalid { 
+                border-color: var(--danger) !important; 
+            }
+            .input-valid { 
+                border-color: var(--success) !important; 
+            }
+            
+            /* Button */
+            .btn-primary-custom { 
+                background:var(--primary); 
+                color:white; 
+                border:none; 
+                border-radius:10px; 
+                padding:10px 24px; 
+                font-weight:700; 
+                transition:all 0.2s; 
+            }
+            .btn-primary-custom:hover { 
+                background:var(--dark); 
+                color:white; 
+                transform:translateY(-1px); 
+            }
+            .btn-danger-custom { 
+                background:var(--danger); 
+                color:white; 
+                border:none; 
+                border-radius:8px; 
+                padding:5px 12px; 
+                font-size:0.82rem; 
+                font-weight:700; 
+            }
+            .btn-danger-custom:hover { 
+                background:#b91c1c; 
+                color:white; 
+            }
+            
+            /* Table */
+            .table-card { 
+                background:white; 
+                border-radius:16px; 
+                box-shadow:0 2px 12px rgba(0,0,0,0.06); 
+                overflow:hidden; 
+            }
+            .table-card .card-header-custom { 
+                background:white; 
+                border-bottom:2px solid #F3F4F6; 
+                padding:18px 24px; 
+                font-weight:800; 
+                font-size:1.1rem; 
+                color:var(--dark); 
+            }
+            .table thead th { 
+                background:#F9FAFB; 
+                font-size:0.8rem; 
+                text-transform:uppercase; 
+                letter-spacing:0.5px; 
+                font-weight:700; 
+                color:#6B7280; 
+            }
+            
+            /* Search bar */
+            .search-input { 
+                border-radius:10px; 
+                border:2px solid #E5E7EB; 
+                padding:8px 16px 8px 40px; 
+                font-size:0.9rem; 
+            }
+            .search-input:focus { 
+                border-color:var(--primary); 
+                box-shadow:0 0 0 3px rgba(79,70,229,0.1); 
+                outline:none; 
+            }
+            .search-wrapper { 
+                position:relative; 
+            }
+            .search-icon { 
+                position:absolute; 
+                left:12px; top:50%; 
+                transform:translateY(-50%); 
+                color:#9CA3AF; 
+            }
+            
+            .badge-aktif { 
+                background:#D1FAE5; 
+                color:#065F46; }
+            .badge-draft { 
+                background:#F3F4F6; 
+                color:#374151; 
+            }
+            .badge-selesai { 
+                background:#EEF2FF; 
+                color:#3730A3; 
+            }
+            footer { 
+                background:var(--dark); 
+                color:rgba(255,255,255,0.7); 
+                padding:20px 0; 
+                font-size:0.9rem; }
+            footer a { 
+                color:var(--accent); text-decoration:none; 
+            }
+            
+            @media (max-width:768px) {
+            .form-card, .table-card { margin-bottom: 20px; }
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Bagian utama website -->
+        
+        <!-- NAVBAR -->
+        <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+            <div class="container">
+                <a class="navbar-brand navbar-brand-text" href="index.html">
+                <i class="bi bi-mortarboard-fill me-2"></i>Edu<span>Course</span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span style="color:white; font-size:1.4rem;"><i class="bi bi-list"></i></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav ms-auto gap-1">
+                    <li class="nav-item"><a class="nav-link nav-link-custom" href="index.html"><i class="bi bi-speedometer2"></i>Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-custom active" href="kursus.html"><i class="bi bi-collection"></i>Kursus</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-custom" href="peserta.html"><i class="bi bi-people"></i>Peserta</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-custom" href="about.html"><i class="bi bi-info-circle"></i>Tentang</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <main class="container py-4">
+        
+        <!-- Page Title -->
+        <div class="mb-4">
+            <h4 class="fw-800 mb-0" style="color:var(--dark); font-weight:800;">
+                <i class="bi bi-collection-fill me-2" style="color:var(--primary);"></i>Manajemen Kursus
+            </h4>
+            <p class="text-muted mb-0">Tambah, lihat, dan kelola data kursus EduCourse.</p>
+        </div>
+        
+        <!-- LAYOUT GRID: Form (kiri) | Tabel (kanan) -->
+        <div class="row g-4">
+            
+            <!-- FORM TAMBAH/EDIT KURSUS -->
+            <div class="col-lg-4">
+                <div class="form-card card">
+                    <div class="card-header-custom">
+                        <i class="bi bi-plus-circle-fill me-2"></i>
+                        <span id="formTitle">Tambah Kursus</span>
+                    </div>
+                    <div class="card-body p-4">
+                        
+                        <input type="hidden" id="editIndex" value="">
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Nama Kursus <span class="text-danger">*</span></label>
+                            <input type="text" id="inpNama" class="form-control" placeholder="cth: Web Design Dasar">
+                            <div class="error-msg" id="errNama">⚠ Nama kursus minimal 5 karakter.</div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Kategori <span class="text-danger">*</span></label>
+                            <select id="inpKategori" class="form-select">
+                                <option value="">-- Pilih Kategori --</option>
+                                <option>Desain</option>
+                                <option>Teknologi</option>
+                                <option>Bahasa</option>
+                                <option>Bisnis</option>
+                                <option>Seni</option>
+                            </select>
+                            <div class="error-msg" id="errKategori">⚠ Pilih kategori kursus.</div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Instruktur <span class="text-danger">*</span></label>
+                            <input type="text" id="inpInstruktur" class="form-control" placeholder="cth: Budi Santoso">
+                            <div class="error-msg" id="errInstruktur">⚠ Nama instruktur hanya huruf & spasi.</div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Harga (Rp)</label>
+                            <input type="number" id="inpHarga" class="form-control" placeholder="0 = Gratis" min="0">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Tanggal Mulai <span class="text-danger">*</span></label>
+                            <input type="date" id="inpTanggal" class="form-control">
+                            <div class="error-msg" id="errTanggal">⚠ Tanggal mulai wajib diisi.</div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="form-label">Status</label>
+                            <div class="d-flex gap-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="status" id="rDraft" value="Draft" checked>
+                                    <label class="form-check-label fw-600" for="rDraft">Draft</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="status" id="rAktif" value="Aktif">
+                                    <label class="form-check-label fw-600" for="rAktif">Aktif</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="status" id="rSelesai" value="Selesai">
+                                    <label class="form-check-label fw-600" for="rSelesai">Selesai</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-primary-custom" id="btnSimpan">
+                                <i class="bi bi-check-circle me-2"></i>Simpan Kursus
+                            </button>
+                            <button class="btn btn-outline-secondary" id="btnReset" style="border-radius:10px; font-weight:700;">
+                                <i class="bi bi-arrow-counterclockwise me-2"></i>Reset Form
+                            </button>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+            
+            <!-- TABEL KURSUS -->
+            <div class="col-lg-8">
+                <div class="table-card">
+                    <div class="card-header-custom d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
+                        <span><i class="bi bi-table me-2" style="color:var(--primary);"></i>Daftar Kursus</span>
+                        <!-- Filter + Pencarian -->
+                        <div class="d-flex gap-2 flex-wrap">
+                            <select id="filterKategori" class="form-select form-select-sm" style="width:auto; border-radius:8px; font-weight:600; border:2px solid #E5E7EB;">
+                                <option value="">Semua Kategori</option>
+                                <option>Desain</option><option>Teknologi</option>
+                                <option>Bahasa</option><option>Bisnis</option><option>Seni</option>
+                            </select>
+                            <div class="search-wrapper">
+                                <i class="bi bi-search search-icon"></i>
+                                <input type="text" id="searchKursus" class="search-input" placeholder="Cari kursus...">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th class="ps-4">No</th>
+                                    <th>Nama Kursus</th>
+                                    <th>Kategori</th>
+                                    <th>Instruktur</th>
+                                    <th>Harga</th>
+                                    <th>Status</th>
+                                    <th class="text-center">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bodyKursus"></tbody>
+                        </table>
+                    </div>
+                    <div id="emptyKursus" class="text-center py-5" style="display:none;">
+                        <i class="bi bi-inbox" style="font-size:3rem; color:#D1D5DB;"></i>
+                        <p class="text-muted mt-2">Belum ada data kursus. Tambahkan lewat form di samping!</p>
+                    </div>
+                    <!-- Info jumlah -->
+                    <div class="px-4 py-2 border-top" style="font-size:0.82rem; color:#6B7280;">
+                        Menampilkan <span id="jmlTampil">0</span> dari <span id="jmlTotal">0</span> kursus
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </main>
+    
+    <footer class="mt-5">
+        <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center">
+            <div><strong style="color:white;"><i class="bi bi-mortarboard-fill me-1"></i>EduCourse</strong> — Sistem Pengelolaan Kursus Online</div>
+            <div>&copy; 2026 | <a href="#">Alifah Sayyidaturrhohma</a> | 240411100145 | Teknik Informatika UTM</div>
+        </div>
+    </footer>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        
+        // ===== DATA & STORAGE =====
+        function getKursus() { return JSON.parse(localStorage.getItem('kursus')) || []; }
+        function setKursus(data) { localStorage.setItem('kursus', JSON.stringify(data)); }
+        
+        // ===== VALIDASI jQuery =====
+        function validasiForm() {
+        let valid = true;
+        
+        // Reset semua error
+        $('.error-msg').hide();
+        $('.form-control, .form-select').removeClass('input-invalid input-valid');
+        
+        // Nama (min 5 karakter)
+        let nama = $('#inpNama').val().trim();
+        if (nama.length < 5) {
+        $('#errNama').show();
+        $('#inpNama').addClass('input-invalid');
+        valid = false;
+        } else { $('#inpNama').addClass('input-valid'); }
+        
+        // Kategori
+        let kategori = $('#inpKategori').val();
+        if (!kategori) {
+        $('#errKategori').show();
+        $('#inpKategori').addClass('input-invalid');
+        valid = false;
+        } else { $('#inpKategori').addClass('input-valid'); }
+        
+        // Instruktur (huruf dan spasi saja)
+        let instruktur = $('#inpInstruktur').val().trim();
+        if (!/^[a-zA-Z\s]+$/.test(instruktur) || instruktur.length < 3) {
+        $('#errInstruktur').show();
+        $('#inpInstruktur').addClass('input-invalid');
+        valid = false;
+        } else { $('#inpInstruktur').addClass('input-valid'); }
+        
+        // Tanggal
+        let tanggal = $('#inpTanggal').val();
+        if (!tanggal) {
+        $('#errTanggal').show();
+        $('#inpTanggal').addClass('input-invalid');
+        valid = false;
+        } else { $('#inpTanggal').addClass('input-valid'); }
+        
+        return valid;
+        }
+        
+        // ===== RENDER TABEL =====
+        function renderTabel(data) {
+        let tbody = $('#bodyKursus');
+        tbody.empty();
+        
+        if (data.length === 0) {
+        $('#bodyKursus').closest('.table-responsive').hide();
+        $('#emptyKursus').show();
+        $('#jmlTampil').text(0);
+        return;
+        }
+        $('#bodyKursus').closest('.table-responsive').show();
+        $('#emptyKursus').hide();
+        
+        data.forEach((k, i) => {
+        let badgeClass = k.status === 'Aktif' ? 'badge-aktif' : k.status === 'Selesai' ? 'badge-selesai' : 'badge-draft';
+        let harga = k.harga > 0 ? 'Rp ' + parseInt(k.harga).toLocaleString('id-ID') : '<span style="color:var(--success);">Gratis</span>';
+        tbody.append(`
+        <tr data-idx="${k._idx}">
+            <td class="ps-4">${i + 1}</td>
+            <td class="fw-600">${k.nama}</td>
+            <td>${k.kategori}</td>
+            <td>${k.instruktur}</td>
+            <td>${harga}</td>
+            <td><span class="badge rounded-pill ${badgeClass} px-3 py-2">${k.status}</span></td>
+            <td class="text-center">
+                <button class="btn btn-sm me-1" style="background:#EEF2FF;color:var(--primary);border-radius:8px;font-weight:700;" onclick="editKursus(${k._idx})">
+                    <i class="bi bi-pencil-fill"></i>
+                </button>
+                <button class="btn btn-danger-custom btn-sm" onclick="hapusKursus(${k._idx})">
+                    <i class="bi bi-trash-fill"></i>
+                </button>
+            </td>
+        </tr>
+        `);
+        });
+        
+        $('#jmlTampil').text(data.length);
+        $('#jmlTotal').text(getKursus().length);
+        }
+        
+        // ===== FILTER + SEARCH REAL-TIME =====
+        function applyFilter() {
+        let kata = $('#searchKursus').val().toLowerCase();
+        let kategori = $('#filterKategori').val();
+        let data = getKursus();
+        
+        let filtered = data.filter((k, i) => {
+        k._idx = i; // simpan index asli untuk edit/hapus
+        let cocokKata = k.nama.toLowerCase().includes(kata) || k.instruktur.toLowerCase().includes(kata);
+        let cocokKategori = !kategori || k.kategori === kategori;
+        return cocokKata && cocokKategori;
+        });
+        renderTabel(filtered);
+        }
+        
+        // ===== SIMPAN / UPDATE =====
+        $('#btnSimpan').on('click', function() {
+        if (!validasiForm()) return;
+        
+        let data = getKursus();
+        let editIdx = $('#editIndex').val();
+        let obj = {
+        nama: $('#inpNama').val().trim(),
+        kategori: $('#inpKategori').val(),
+        instruktur: $('#inpInstruktur').val().trim(),
+        harga: $('#inpHarga').val() || 0,
+        tanggal: $('#inpTanggal').val(),
+        status: $('input[name=status]:checked').val()
+        };
+        
+        if (editIdx !== '') {
+        data[parseInt(editIdx)] = obj;
+        $('#formTitle').text('Tambah Kursus');
+        $('#editIndex').val('');
+        $('#btnSimpan').html('<i class="bi bi-check-circle me-2"></i>Simpan Kursus');
+        } else {
+        data.push(obj);
+        }
+        
+        setKursus(data);
+        resetForm();
+        applyFilter();
+        
+        // Feedback sukses
+        let toastHtml = `<div style="position:fixed;bottom:24px;right:24px;background:var(--success);color:white;padding:12px 20px;border-radius:12px;font-weight:700;z-index:9999;box-shadow:0 4px 12px rgba(0,0,0,0.15);">
+        <i class="bi bi-check-circle-fill me-2"></i>Kursus berhasil disimpan!
+    </div>`;
+    $('body').append(toastHtml);
+    setTimeout(() => $('body').find('[style*="position:fixed"]').last().remove(), 2500);
+    });
+    
+    // ===== EDIT =====
+    function editKursus(idx) {
+    let data = getKursus();
+    let k = data[idx];
+        $('#inpNama').val(k.nama);
+        $('#inpKategori').val(k.kategori);
+        $('#inpInstruktur').val(k.instruktur);
+        $('#inpHarga').val(k.harga);
+        $('#inpTanggal').val(k.tanggal);
+        $(`input[name=status][value="${k.status}"]`).prop('checked', true);
+        $('#editIndex').val(idx);
+        $('#formTitle').text('Edit Kursus');
+        $('#btnSimpan').html('<i class="bi bi-pencil-fill me-2"></i>Update Kursus');
+        $('html').animate({ scrollTop: 0 }, 400);
+    }
+    
+    // ===== HAPUS =====
+    function hapusKursus(idx) {
+    if (!confirm('Yakin ingin menghapus kursus ini?')) return;
+    let data = getKursus();
+    data.splice(idx, 1);
+    setKursus(data);
+    applyFilter();
+    }
+    
+    // ===== RESET FORM =====
+    function resetForm() {
+        $('#inpNama, #inpInstruktur, #inpHarga, #inpTanggal').val('');
+        $('#inpKategori').val('');
+        $('#rDraft').prop('checked', true);
+        $('#editIndex').val('');
+        $('#formTitle').text('Tambah Kursus');
+        $('#btnSimpan').html('<i class="bi bi-check-circle me-2"></i>Simpan Kursus');
+        $('.error-msg').hide();
+        $('.form-control, .form-select').removeClass('input-invalid input-valid');
+    }
+    $('#btnReset').on('click', resetForm);
+    
+    // ===== REAL-TIME SEARCH =====
+    $('#searchKursus').on('input', applyFilter);
+    $('#filterKategori').on('change', applyFilter);
+    
+    // ===== INIT =====
+    $(document).ready(function() {
+    // Tambah _idx ke semua data saat render
+    let data = getKursus().map((k, i) => { k._idx = i; return k; });
+    renderTabel(data);
+    $('#jmlTotal').text(data.length);
+    });
+</script>
+</body>
+</html>

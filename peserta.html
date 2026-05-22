@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>EduCourse — Manajemen Peserta</title>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+        <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+        <style>
+            :root {
+            --primary:#4F46E5;
+            --primary-light:#EEF2FF;
+            --accent:#F59E0B;
+            --success:#10B981;
+            --danger:#EF4444;
+            --dark:#1E1B4B;
+            }
+            * { font-family:'Nunito',sans-serif; }
+            body {
+            background-color:#F5F7FF;
+            }
+            .navbar-custom {
+            background:linear-gradient(135deg,var(--dark) 0%,var(--primary) 100%);
+            box-shadow:0 4px 20px rgba(79,70,229,0.3);
+            padding:12px 0;
+            }
+            .navbar-brand-text {
+            font-size:1.5rem;
+            font-weight:800;
+            color:white!important;
+            }
+            .navbar-brand-text span {
+            color:var(--accent);
+            }
+            .nav-link-custom {
+            color:rgba(255,255,255,0.8)!important;
+            font-weight:600;
+            padding:6px 14px!important;
+            border-radius:8px;
+            transition:all 0.2s;
+            }
+            .nav-link-custom:hover, .nav-link-custom.active {
+            color:white!important;
+            background:rgba(255,255,255,0.15);
+            }
+            .nav-link-custom i {
+            margin-right:6px;
+            }
+            .form-card {
+            background:white;
+            border-radius:16px;
+            box-shadow:0 2px 12px rgba(0,0,0,0.06);
+            border:none;
+            }
+            .form-card .card-header-custom {
+            background:var(--success);
+            color:white;
+            border-radius:16px 16px 0 0;
+            padding:18px 24px;
+            font-weight:800;
+            font-size:1.1rem;
+            }
+            .form-control, .form-select {
+            border-radius:10px;
+            border:2px solid #E5E7EB;
+            padding:10px 14px;
+            font-size:0.9rem;
+            transition:border-color 0.2s;
+            }
+            .form-control:focus, .form-select:focus {
+            border-color:var(--primary);
+            box-shadow:0 0 0 3px rgba(79,70,229,0.1);
+            }
+            .form-label {
+            font-weight:700;
+            font-size:0.88rem;
+            color:var(--dark);
+            }
+            .error-msg {
+            color:var(--danger);
+            font-size:0.8rem; font-weight:600;
+            display:none; margin-top:4px;
+            }
+            .input-invalid {
+            border-color:var(--danger)!important;
+            }
+            .input-valid {
+            border-color:var(--success)!important;
+            }
+            .btn-success-custom {
+            background:var(--success);
+            color:white;
+            border:none;
+            border-radius:10px;
+            padding:10px 24px;
+            font-weight:700;
+            transition:all 0.2s;
+            }
+            .btn-success-custom:hover {
+            background:#059669;
+            color:white;
+            transform:translateY(-1px);
+            }
+            .btn-danger-custom {
+            background:var(--danger);
+            color:white;
+            border:none;
+            border-radius:8px;
+            padding:5px 12px;
+            font-size:0.82rem;
+            font-weight:700;
+            }
+            .btn-danger-custom:hover {
+            background:#b91c1c; color:white;
+            }
+            .table-card {
+            background:white;
+            border-radius:16px;
+            box-shadow:0 2px 12px rgba(0,0,0,0.06);
+            overflow:hidden;
+            }
+            .table-card .card-header-custom {
+            background:white;
+            border-bottom:2px solid #F3F4F6;
+            padding:18px 24px;
+            font-weight:800;
+            font-size:1.1rem;
+            color:var(--dark);
+            }
+            .table thead th {
+            background:#F9FAFB;
+            font-size:0.8rem;
+            text-transform:uppercase;
+            letter-spacing:0.5px;
+            font-weight:700;
+            color:#6B7280;
+            }
+            .search-input {
+            border-radius:10px;
+            border:2px solid #E5E7EB;
+            padding:8px 16px 8px 40px;
+            font-size:0.9rem;
+            }
+            .search-input:focus {
+            border-color:var(--primary);
+            box-shadow:0 0 0 3px rgba(79,70,229,0.1);
+            outline:none;
+            }
+            .search-wrapper {
+            position:relative;
+            }
+            .search-icon {
+            position:absolute;
+            left:12px;
+            top:50%;
+            transform:translateY(-50%);
+            color:#9CA3AF;
+            }
+            .progress-custom {
+            height:8px;
+            border-radius:999px;
+            background:#E5E7EB;
+            }
+            .progress-bar-custom {
+            border-radius:999px;
+            }
+            footer {
+            background:var(--dark);
+            color:rgba(255,255,255,0.7);
+            padding:20px 0;
+            font-size:0.9rem;
+            }
+            footer a {
+            color:var(--accent);
+            text-decoration:none;
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Bagian utama website -->
+        
+        <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+            <div class="container">
+                <a class="navbar-brand navbar-brand-text" href="index.html">
+                <i class="bi bi-mortarboard-fill me-2"></i>Edu<span>Course</span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span style="color:white; font-size:1.4rem;"><i class="bi bi-list"></i></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav ms-auto gap-1">
+                    <li class="nav-item"><a class="nav-link nav-link-custom" href="index.html"><i class="bi bi-speedometer2"></i>Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-custom" href="kursus.html"><i class="bi bi-collection"></i>Kursus</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-custom active" href="peserta.html"><i class="bi bi-people"></i>Peserta</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-custom" href="about.html"><i class="bi bi-info-circle"></i>Tentang</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <main class="container py-4">
+        <div class="mb-4">
+            <h4 class="fw-800 mb-0" style="color:var(--dark); font-weight:800;">
+                <i class="bi bi-people-fill me-2" style="color:var(--success);"></i>Manajemen Peserta
+            </h4>
+            <p class="text-muted mb-0">Daftarkan peserta ke kursus yang tersedia dan pantau progres belajar mereka.</p>
+        </div>
+        
+        <div class="row g-4">
+            
+            <!-- FORM PENDAFTARAN PESERTA -->
+            <div class="col-lg-4">
+                <div class="form-card card">
+                    <div class="card-header-custom">
+                        <i class="bi bi-person-plus-fill me-2"></i>Daftar Peserta
+                    </div>
+                    <div class="card-body p-4">
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Nama Peserta <span class="text-danger">*</span></label>
+                            <input type="text" id="inpNamaPeserta" class="form-control" placeholder="cth: Siti Rahayu">
+                            <div class="error-msg" id="errNamaPeserta">⚠ Nama peserta minimal 3 karakter.</div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Email <span class="text-danger">*</span></label>
+                            <input type="email" id="inpEmail" class="form-control" placeholder="cth: siti@email.com">
+                            <div class="error-msg" id="errEmail">⚠ Format email tidak valid.</div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">No. HP</label>
+                            <input type="text" id="inpHP" class="form-control" placeholder="cth: 08123456789">
+                            <div class="error-msg" id="errHP">⚠ No. HP hanya angka, 10-13 digit.</div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Kursus yang Diikuti <span class="text-danger">*</span></label>
+                            <select id="inpKursusPeserta" class="form-select">
+                                <option value="">-- Pilih Kursus --</option>
+                            </select>
+                            <div class="error-msg" id="errKursusPeserta">⚠ Pilih kursus yang akan diikuti.</div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Progres Belajar (%)</label>
+                            <input type="range" id="inpProgres" class="form-range" min="0" max="100" value="0" oninput="$('#lblProgres').text(this.value+'%')">
+                            <div class="d-flex justify-content-between" style="font-size:0.8rem; color:#6B7280;">
+                                <span>0%</span><span id="lblProgres" class="fw-700" style="color:var(--primary);">0%</span><span>100%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="form-label">Status Kelulusan</label>
+                            <select id="inpStatusLulus" class="form-select">
+                                <option value="Belum Mulai">Belum Mulai</option>
+                                <option value="Dalam Proses">Dalam Proses</option>
+                                <option value="Lulus">Lulus</option>
+                            </select>
+                        </div>
+                        
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-success-custom" id="btnSimpanPeserta">
+                                <i class="bi bi-check-circle me-2"></i>Daftarkan Peserta
+                            </button>
+                            <button class="btn btn-outline-secondary" id="btnResetPeserta" style="border-radius:10px; font-weight:700;">
+                                <i class="bi bi-arrow-counterclockwise me-2"></i>Reset Form
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- TABEL PESERTA -->
+            <div class="col-lg-8" id="tabelPeserta">
+                <div class="table-card">
+                    <div class="card-header-custom d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
+                        <span><i class="bi bi-table me-2" style="color:var(--success);"></i>Daftar Peserta</span>
+                        <div class="search-wrapper">
+                            <i class="bi bi-search search-icon"></i>
+                            <input type="text" id="searchPeserta" class="search-input" placeholder="Cari nama / email / kursus...">
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th class="ps-4">No</th>
+                                    <th>Nama</th>
+                                    <th>Email</th>
+                                    <th>Kursus</th>
+                                    <th>Progres</th>
+                                    <th>Status</th>
+                                    <th class="text-center">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bodyPeserta"></tbody>
+                        </table>
+                    </div>
+                    <div id="emptyPeserta" class="text-center py-5" style="display:none;">
+                        <i class="bi bi-person-x" style="font-size:3rem; color:#D1D5DB;"></i>
+                        <p class="text-muted mt-2">Belum ada peserta terdaftar.</p>
+                    </div>
+                    <div class="px-4 py-2 border-top" style="font-size:0.82rem; color:#6B7280;">
+                        Total: <span id="jmlPeserta">0</span> peserta
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer class="mt-5">
+        <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center">
+            <div><strong style="color:white;"><i class="bi bi-mortarboard-fill me-1"></i>EduCourse</strong> — Sistem Pengelolaan Kursus Online</div>
+            <div>&copy; 2026 | <a href="#">Alifah Sayyidaturrhohma</a> | 240411100145 | Teknik Informatika UTM</div>
+        </div>
+    </footer>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        function getKursus() { return JSON.parse(localStorage.getItem('kursus')) || []; }
+        function getPeserta() { return JSON.parse(localStorage.getItem('peserta')) || []; }
+        function setPeserta(data) { localStorage.setItem('peserta', JSON.stringify(data)); }
+        
+        // Isi dropdown kursus
+        function loadKursusDropdown() {
+        let kursus = getKursus();
+        let sel = $('#inpKursusPeserta');
+        sel.find('option:not(:first)').remove();
+        if (kursus.length === 0) {
+        sel.append('<option disabled>— Belum ada kursus tersedia —</option>');
+        } else {
+        kursus.forEach(k => sel.append(`<option>${k.nama}</option>`));
+        }
+        }
+        
+        // Validasi
+        function validasiPeserta() {
+        let valid = true;
+        $('.error-msg').hide();
+        $('.form-control, .form-select').removeClass('input-invalid input-valid');
+        
+        let nama = $('#inpNamaPeserta').val().trim();
+        if (nama.length < 3) { 
+            $('#errNamaPeserta').show(); 
+            $('#inpNamaPeserta').addClass('input-invalid'); 
+            valid=false; 
+        }
+        else $('#inpNamaPeserta').addClass('input-valid');
+        
+        let email = $('#inpEmail').val().trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { 
+            $('#errEmail').show(); 
+            $('#inpEmail').addClass('input-invalid'); valid=false; 
+        }
+        else $('#inpEmail').addClass('input-valid');
+        
+        let hp = $('#inpHP').val().trim();
+        if (hp && !/^\d{10,13}$/.test(hp)) { 
+            $('#errHP').show(); 
+            $('#inpHP').addClass('input-invalid'); valid=false; 
+        }
+        
+        let kursus = $('#inpKursusPeserta').val();
+        if (!kursus) { 
+            $('#errKursusPeserta').show(); 
+            $('#inpKursusPeserta').addClass('input-invalid'); valid=false; 
+        }
+        else $('#inpKursusPeserta').addClass('input-valid');
+        
+        return valid;
+        }
+        
+        // Render tabel
+        function renderPeserta(data) {
+        let tbody = $('#bodyPeserta');
+        tbody.empty();
+        if (data.length === 0) {
+        $('#bodyPeserta').closest('.table-responsive').hide();
+        $('#emptyPeserta').show();
+        $('#jmlPeserta').text(0);
+        return;
+        }
+        $('#bodyPeserta').closest('.table-responsive').show();
+        $('#emptyPeserta').hide();
+        
+        data.forEach((p, i) => {
+        let progres = parseInt(p.progres) || 0;
+        let barColor = progres >= 80 ? 'var(--success)' : progres >= 40 ? 'var(--accent)' : 'var(--primary)';
+        let statusBadge = p.statusLulus === 'Lulus'
+        ? '<span class="badge rounded-pill" style="background:#D1FAE5;color:#065F46;">Lulus</span>'
+        : p.statusLulus === 'Dalam Proses'
+        ? '<span class="badge rounded-pill" style="background:#FEF3C7;color:#92400E;">Dalam Proses</span>'
+        : '<span class="badge rounded-pill" style="background:#F3F4F6;color:#374151;">Belum Mulai</span>';
+        
+        tbody.append(`
+        <tr>
+            <td class="ps-4">${i+1}</td>
+            <td class="fw-600">${p.nama}</td>
+            <td style="font-size:0.85rem;">${p.email}</td>
+            <td>${p.kursus}</td>
+            <td style="min-width:100px;">
+                <div class="d-flex align-items-center gap-2">
+                    <div class="progress-custom flex-grow-1" style="height:8px; background:#E5E7EB; border-radius:999px;">
+                        <div style="width:${progres}%; background:${barColor}; height:8px; border-radius:999px;"></div>
+                    </div>
+                    <small class="fw-700" style="color:${barColor};">${progres}%</small>
+                </div>
+            </td>
+            <td>${statusBadge}</td>
+            <td class="text-center">
+                <button class="btn btn-danger-custom btn-sm" onclick="hapusPeserta(${p._idx})">
+                    <i class="bi bi-trash-fill"></i>
+                </button>
+            </td>
+        </tr>
+        `);
+        });
+        $('#jmlPeserta').text(data.length);
+        }
+        
+        // Simpan peserta
+        $('#btnSimpanPeserta').on('click', function() {
+        if (!validasiPeserta()) return;
+        let data = getPeserta();
+            data.push({
+            nama: $('#inpNamaPeserta').val().trim(),
+            email: $('#inpEmail').val().trim(),
+            hp: $('#inpHP').val().trim(),
+            kursus: $('#inpKursusPeserta').val(),
+            progres: $('#inpProgres').val(),
+            statusLulus: $('#inpStatusLulus').val()
+        });
+        setPeserta(data);
+        resetFormPeserta();
+        applyFilterPeserta();
+        
+        $('body').append(`<div style="position:fixed;bottom:24px;right:24px;background:var(--success);color:white;padding:12px 20px;border-radius:12px;font-weight:700;z-index:9999;box-shadow:0 4px 12px rgba(0,0,0,0.15);">
+        <i class="bi bi-check-circle-fill me-2"></i>Peserta berhasil didaftarkan!</div>`);
+        setTimeout(() => $('body').find('[style*="position:fixed"]').last().remove(), 2500);
+        });
+        
+        // Hapus
+        function hapusPeserta(idx) {
+        if (!confirm('Yakin hapus peserta ini?')) return;
+        let data = getPeserta();
+        data.splice(idx, 1);
+        setPeserta(data);
+        applyFilterPeserta();
+        }
+        
+        // Filter real-time
+        function applyFilterPeserta() {
+        let kata = $('#searchPeserta').val().toLowerCase();
+        let data = getPeserta().map((p,i) => { p._idx=i; return p; });
+        let filtered = data.filter(p =>
+        p.nama.toLowerCase().includes(kata) ||
+        p.email.toLowerCase().includes(kata) ||
+        p.kursus.toLowerCase().includes(kata)
+        );
+        renderPeserta(filtered);
+        }
+        $('#searchPeserta').on('input', applyFilterPeserta);
+        
+        function resetFormPeserta() {
+        $('#inpNamaPeserta,#inpEmail,#inpHP').val('');
+        $('#inpKursusPeserta').val('');
+        $('#inpProgres').val(0);
+        $('#lblProgres').text('0%');
+        $('#inpStatusLulus').val('Belum Mulai');
+        $('.error-msg').hide();
+        $('.form-control,.form-select').removeClass('input-invalid input-valid');
+        }
+        $('#btnResetPeserta').on('click', resetFormPeserta);
+        
+        $(document).ready(function() {
+        loadKursusDropdown();
+        applyFilterPeserta();
+        });
+    </script>
+</body>
+</html>
